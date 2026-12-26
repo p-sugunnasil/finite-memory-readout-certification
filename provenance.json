@@ -1,5 +1,5 @@
 {
-  "release": "Finite-memory readout certification v1.0.0",
+  "release": "Finite-memory readout certification v1.1.0",
   "components": {
     "fetch_data.py": {
       "source_sha256": "e9dc767680ead7d7468a36bda0948a450e0dc365670431a6c1a8eed0c7e61b4c",
@@ -7,7 +7,7 @@
     },
     "README.md": {
       "source_sha256": "1e526a6a2203be7f346dec4cc1d102087e2e88fa1a7c3b9165a6c2dbcee1690d",
-      "release_sha256": "60c308d85a2f8f7de8e09cf6e7cd78cc63231f669546da9fbe857cf3c3715f61"
+      "release_sha256": "3f3cde4ee56855c4018d8965c86283163ac3a6fe116be4f1f7b6203bfbf35131"
     },
     "reproduce.py": {
       "source_sha256": "9f8433163be449e320757962d8683b05c43b9685a3a6be706ed2312e20267ce2",
@@ -160,7 +160,48 @@
     "figures/rebuild_figures.py": {
       "source_sha256": "af725b1a437d3f2d1fdd08e280d4c23f8ff4de73a455773d2beff20f188f4ee9",
       "release_sha256": "af725b1a437d3f2d1fdd08e280d4c23f8ff4de73a455773d2beff20f188f4ee9"
+    },
+    "data/archived/stress/choices.csv": {
+      "source_sha256": "e3e179c908235eabab7433acd0dd6f764ed5f7edfeabb0c8d80d82b1064bba82",
+      "release_sha256": "e3e179c908235eabab7433acd0dd6f764ed5f7edfeabb0c8d80d82b1064bba82"
+    },
+    "data/archived/stress/cutoffs.json": {
+      "source_sha256": "a16cd33ec45f63529268640f0b58a16d27ebe501536a06c85c4a0cb993e3aae5",
+      "release_sha256": "a16cd33ec45f63529268640f0b58a16d27ebe501536a06c85c4a0cb993e3aae5"
+    },
+    "data/archived/stress/diagnostics.csv": {
+      "source_sha256": "fcd6078921e2da7d471051454b5591bf590207ad57888ed5e3748b65f4a675de",
+      "release_sha256": "fcd6078921e2da7d471051454b5591bf590207ad57888ed5e3748b65f4a675de"
+    },
+    "data/archived/stress/grid.csv": {
+      "source_sha256": "e5f6daf060a4fe4636ace57b37f650179cdef6e405e32cb3bb03e872dbbb69d8",
+      "release_sha256": "e5f6daf060a4fe4636ace57b37f650179cdef6e405e32cb3bb03e872dbbb69d8"
+    },
+    "data/archived/stress/outcomes.csv": {
+      "source_sha256": "ff17500c8748f8a228776afc2f82afb957547dac56a19db9fe507ff280c3c92f",
+      "release_sha256": "ff17500c8748f8a228776afc2f82afb957547dac56a19db9fe507ff280c3c92f"
+    },
+    "data/archived/stress/sketches.csv": {
+      "source_sha256": "9526eb21c85f54879886b10ed448764fe7ff98132847e8b8a1e32e9689441a57",
+      "release_sha256": "9526eb21c85f54879886b10ed448764fe7ff98132847e8b8a1e32e9689441a57"
+    },
+    "data/archived/stress/summary.csv": {
+      "source_sha256": "a589e0341320adcdb88bf223454c1e703bdbbf459dab581401d347fad59bc934",
+      "release_sha256": "a589e0341320adcdb88bf223454c1e703bdbbf459dab581401d347fad59bc934"
+    },
+    "stress/check.py": {
+      "source_sha256": "4f8ef55080666429be08e1d21260b9f1942d50aa7d98cf628e5d3a08ca4be344",
+      "release_sha256": "4f8ef55080666429be08e1d21260b9f1942d50aa7d98cf628e5d3a08ca4be344"
+    },
+    "stress/design.md": {
+      "source_sha256": "0518f9c27d09e0eb66d44838994eb6b67032bbb1a2a2e67728c0a6f0b070f71c",
+      "release_sha256": "0518f9c27d09e0eb66d44838994eb6b67032bbb1a2a2e67728c0a6f0b070f71c"
+    },
+    "stress/run.py": {
+      "source_sha256": "5934fb58186fd7e063eb72828c4e4aba81a1e590a4447c1ef2349401f21054ef",
+      "release_sha256": "5934fb58186fd7e063eb72828c4e4aba81a1e590a4447c1ef2349401f21054ef"
     }
   },
-  "legacy_note": "Source hashes identify the original packaging inputs. The public README adapts the supplement instructions. The figure script comes from the manuscript source archive. All study code, protocols, numerical records and arrays from the supplement retain their distributed bytes."
+  "legacy_note": "The original scientific files retain their v1.0.0 bytes. The stress directory and its archived results were added for the data-science analysis. Each new source is distributed as generated.",
+  "parent_commit": "27464e9447cb33617b5753e470abfa76cb6286b6"
 }

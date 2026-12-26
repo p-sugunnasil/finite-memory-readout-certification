@@ -1,12 +1,12 @@
-# Certifying Old Readouts After an Orthogonal Update from a Finite Memory
+# Certifying Readout Drift and Decision Changes under Feature Rotation
 
-[Prompong Sugunnasil](https://orcid.org/0000-0002-5805-0866) · Chiang Mai University · [Version 1.0.0](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.0.0)
+[Prompong Sugunnasil](https://orcid.org/0000-0002-5805-0866) · Chiang Mai University · [Version 1.1.0](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.1.0)
 
-How far can a plane rotation move an old linear readout when its subspace is estimated from a finite sample? This repository contains the code and numerical evidence for the study. The experiments measure coefficient distortion and examine when a bound on that distortion can protect a classifier's decisions.
+Which feature updates preserve a chosen linear readout, and which preserve a classifier's old decisions? Version 1.1.0 adds an exact finite-population margin cutoff and a 132-task reanalysis of class-frequency changes on rotated digits. It includes all original scientific files from [version 1.0.0](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.0.0) and a separate set of extension results. The earlier tag reproduces the original matrix-analysis study.
 
 You can reconstruct the paper's tables and figures offline from the included results after installing the dependencies. The original UCI and MNIST datasets remain with their providers. The optional checks below use provider files verified against `data/sources.json`.
 
-## Reproduce the tables
+## Reproduce the original tables
 
 From the repository root, run these commands in a fresh Python 3.10–3.12 environment on CPU.
 
@@ -25,14 +25,39 @@ The summary is written to `reproduced/summary.json`. For a second run, supply a 
 | Finite-population guarantee on a trained nonlinear representation | `data/archived/mnist`, `source/mnist` | `table3_mnist.csv`, `policies.csv` (the additional MNIST table), `conditions.csv` (all model–shift–budget selections), `audit.json` |
 | Raw old/new neural predictions | Archived weights, rotations and original-ID roster | `python verify_weights.py` after obtaining MNIST, as below |
 
-## Rebuild both figures
+## Verify the class-frequency stress test
 
-Run the following after the table reconstruction. The script checks the source tables and writes `readout_evidence.pdf` and `mnist_transfer.pdf` to `reproduced/figures/`.
+This is a retrospective extension on the original trained networks and partitions. It measures two outcomes for every policy, the movement of a defined linear readout and the fraction of old classifications that changed. Read [the design](stress/design.md) for the sampling model, frozen weights, full comparison grid and evaluation boundaries. The new rank-one readout of normalized activations differs from the rank-four loss-sensitivity target used in the earlier experiment. The two candidate dictionaries therefore differ as well.
+
+After setting up the dependencies and running `reproduce.py`, you can check the archived selection rules and render both article figures offline.
 
 ```console
 python -m pip install matplotlib==3.10.8 pypdf==6.13.2
 python figures/rebuild_figures.py --archive . --output reproduced/figures
+python stress/check.py --figure reproduced/figures/stress.pdf
 ```
+
+The first figure is `readout_evidence.pdf`. The second is `stress.pdf`. The original rank-four comparison `mnist_transfer.pdf` is supplementary. For a complete replay of the stress test, obtain the checksum-verified original images. The output directory must be new.
+
+```console
+python fetch_data.py --only mnist
+python stress/run.py --out reruns/stress
+python stress/check.py --compare reruns/stress
+```
+
+The analysis used Python 3.12.1 on an x86-64 CPU, NumPy 1.26.4, SciPy 1.13.1, pandas 2.3.3 and threadpoolctl 3.6.0 with one numerical thread. The script checks the original index partitions, enumerates every possible split and prefix through nine examples, then fixes the selections before computing evaluation outcomes. The checker verifies the cutoffs by exact integer arithmetic and repeats selection from the candidate table. Numerical differences across BLAS implementations are possible. The control code follows the same published selection rules for every task.
+
+| Article location | Evidence |
+|---|---|
+| Section 4 and Table 1 | Original geometry data and `table1_geometry.csv` |
+| Section 5, Tables 2 and 5 | Original sensitivity experiment, `table3_mnist.csv`, `policies.csv` and the additional matched comparisons |
+| Section 5 variance sensitivity | `data/archived/stress/diagnostics.csv`, evaluated after selection |
+| Section 6, Table 3 and Figure 2 | `data/archived/stress/` with `grid.csv`, `choices.csv`, `outcomes.csv`, `summary.csv`, `sketches.csv` and `cutoffs.json` |
+| Appendix B and Table 4 | `table4_fixed_heads.csv` |
+
+In the stress files, `digit=-1` denotes equal weights. Values 0 through 9 identify the digit given 80% weight. The other nine classes split 20% equally. A zero budget field marks a policy without a disagreement constraint. `sharp` uses the angular coefficient test, `margin` the single-order cutoff, `joint` both constraints and `replay` calibration features. `scalar960` applies the old numerical cutoff for comparison only. Each gain is relative to identity on the same images, with accuracy measured in percentage points. The count `flips` has denominator 8,000. One role appears repeatedly across tasks, so task counts are descriptive.
+
+Of 120 imbalanced tasks, 96 unrestricted choices exceeded 5% old disagreement. Angular selection alone also exceeded it in 96. The margin and joint rules selected identical updates throughout. At 5% both had zero observed violations and averaged 2.78 points of target accuracy gain. Replay also had zero violations and averaged 17.81 points. The reuse of old splits limits generalization to other populations.
 
 ## Check the numerical results
 
@@ -87,8 +112,8 @@ The original execution used NumPy 1.26.4 and SciPy 1.13.1. Changes to hardware, 
 
 ## Provenance and citation
 
-The study protocols in `source/fixed_head/` and `source/mnist/` document the design fixed before those experiments. The retrospective comparison is reported separately. The archive preserves the scientific programs, protocol texts, model arrays and results from the journal supplement. The figure script comes from the article source package. `provenance.json` records original and distributed file hashes. `SHA256SUMS.json` lists the files verified by `reproduce.py`.
+The study protocols in `source/fixed_head/` and `source/mnist/` document the design fixed before those experiments. The retrospective comparison is reported separately. The archive preserves the scientific programs, protocol texts, model arrays and results from the journal supplement. The original figure script comes from the earlier article source package. The stress test and its verification code are in the stress directory. `provenance.json` records original and distributed file hashes. `SHA256SUMS.json` lists the files verified by `reproduce.py`.
 
 Please cite the software and any datasets you use. Machine-readable citation metadata are in [CITATION.cff](CITATION.cff).
 
-Sugunnasil, P. (2026). *Certifying Old Readouts After an Orthogonal Update from a Finite Memory* (version 1.0.0). Research software and generated data. [GitHub](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.0.0).
+Sugunnasil, P. (2026). *Certifying Readout Drift and Decision Changes under Feature Rotation* (version 1.1.0). Research software and generated data. [GitHub](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.1.0).

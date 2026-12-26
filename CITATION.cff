@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite this software and the original sources of any datasets you use."
 type: software
-title: "Certifying Old Readouts After an Orthogonal Update from a Finite Memory"
+title: "Certifying Readout Drift and Decision Changes under Feature Rotation"
 authors:
   - family-names: Sugunnasil
     given-names: Prompong
     orcid: "https://orcid.org/0000-0002-5805-0866"
     affiliation: "Chiang Mai University"
-version: "1.0.0"
+version: "1.1.0"
 repository-code: "https://github.com/p-sugunnasil/finite-memory-readout-certification"
