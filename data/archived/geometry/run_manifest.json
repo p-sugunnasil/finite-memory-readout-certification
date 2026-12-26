@@ -1,0 +1,17 @@
+{
+  "mode": "full",
+  "status": "complete",
+  "scientific": true,
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "files": {
+    "case_results.csv": "eacef7461e042d8d471a9ae0f6fc05ae13148f0a2d78d547180a02dee3740c6e",
+    "geometry_checks.csv": "17dc8d294f75e5aa912edf3814f1e81137179ef58e93a547074ff80f3efc80ff"
+  },
+  "inputs": {
+    "Data/uci-gas-drift/Processed/ICLR_theory/panel-v1/panel.npz": "56ed1173995106e8e8c532945f7e4321e7ebead6287d26e5a9beefdfdf5b7c8f",
+    "Data/uci-beijing-air/Processed/ICLR_theory/panel-v1/panel.npz": "a5d94879231b34ee23f5c0a2b8dce14fa64796bea5d930cc7558b4175c8a3158"
+  },
+  "source_sha256": "b6192999f2162f97739a7efe284f1ecd3876a4a13ba6b24056af85515e4f95d0",
+  "config_sha256": "b19378fcd3a7ee15844df04a323a09bcf5eabd412bba4a3ff711174a915bae48"
+}

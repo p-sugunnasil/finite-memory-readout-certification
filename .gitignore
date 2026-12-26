@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+/Data/mnist/
+/Data/uci-gas-drift/
+/Data/uci-beijing-air/
+/reproduced/
+/reruns/
+/new_comparison/
+/regenerated_summaries.npz
+/source/prepared_panel_inventory.json

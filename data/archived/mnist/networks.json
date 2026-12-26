@@ -1,0 +1,212 @@
+[
+  {
+    "seed": 3101,
+    "fit_trace": [
+      {
+        "epoch": 1,
+        "mean_preupdate_batch_ce": 1.0100778945922853,
+        "updates": 118
+      },
+      {
+        "epoch": 2,
+        "mean_preupdate_batch_ce": 0.33448172569274903,
+        "updates": 236
+      },
+      {
+        "epoch": 3,
+        "mean_preupdate_batch_ce": 0.25256461520989737,
+        "updates": 354
+      },
+      {
+        "epoch": 4,
+        "mean_preupdate_batch_ce": 0.2100012487967809,
+        "updates": 472
+      },
+      {
+        "epoch": 5,
+        "mean_preupdate_batch_ce": 0.18134883423646292,
+        "updates": 590
+      },
+      {
+        "epoch": 6,
+        "mean_preupdate_batch_ce": 0.15949567788441976,
+        "updates": 708
+      },
+      {
+        "epoch": 7,
+        "mean_preupdate_batch_ce": 0.14227658256491024,
+        "updates": 826
+      },
+      {
+        "epoch": 8,
+        "mean_preupdate_batch_ce": 0.12955237427949906,
+        "updates": 944
+      },
+      {
+        "epoch": 9,
+        "mean_preupdate_batch_ce": 0.1164741769194603,
+        "updates": 1062
+      },
+      {
+        "epoch": 10,
+        "mean_preupdate_batch_ce": 0.10750166956384977,
+        "updates": 1180
+      }
+    ],
+    "memory": {
+      "gap": 0.019761657311898495,
+      "bernstein_radius": 0.024095629081362705,
+      "theta": 1.5707963267948966,
+      "fallback": true,
+      "true_sine": 0.07833650597212692,
+      "confidence_event": true,
+      "residual_empirical": 2.338377198476379,
+      "residual_bound": 2.5365999078463473,
+      "C_norm": 2.5365999078463473,
+      "draw_ids_sha256": "631534bce59f4f5d620a5d785edbc5b13c10062bf0abf59dcb3ba96c97fb69f2",
+      "memory_size": 8192
+    },
+    "train_seconds": 1.6621180698275566,
+    "network_work_seconds": 4.357639778405428
+  },
+  {
+    "seed": 3102,
+    "fit_trace": [
+      {
+        "epoch": 1,
+        "mean_preupdate_batch_ce": 1.0944495511849721,
+        "updates": 118
+      },
+      {
+        "epoch": 2,
+        "mean_preupdate_batch_ce": 0.33492591079076134,
+        "updates": 236
+      },
+      {
+        "epoch": 3,
+        "mean_preupdate_batch_ce": 0.256844179614385,
+        "updates": 354
+      },
+      {
+        "epoch": 4,
+        "mean_preupdate_batch_ce": 0.2166738114674886,
+        "updates": 472
+      },
+      {
+        "epoch": 5,
+        "mean_preupdate_batch_ce": 0.18456118645270667,
+        "updates": 590
+      },
+      {
+        "epoch": 6,
+        "mean_preupdate_batch_ce": 0.16552969935337702,
+        "updates": 708
+      },
+      {
+        "epoch": 7,
+        "mean_preupdate_batch_ce": 0.1446673108816147,
+        "updates": 826
+      },
+      {
+        "epoch": 8,
+        "mean_preupdate_batch_ce": 0.13060455881357194,
+        "updates": 944
+      },
+      {
+        "epoch": 9,
+        "mean_preupdate_batch_ce": 0.12079584800799688,
+        "updates": 1062
+      },
+      {
+        "epoch": 10,
+        "mean_preupdate_batch_ce": 0.11004672975540161,
+        "updates": 1180
+      }
+    ],
+    "memory": {
+      "gap": 0.015073725133309457,
+      "bernstein_radius": 0.024095629081362705,
+      "theta": 1.5707963267948966,
+      "fallback": true,
+      "true_sine": 0.052508706617999786,
+      "confidence_event": true,
+      "residual_empirical": 2.40792341620569,
+      "residual_bound": 2.63292155790615,
+      "C_norm": 2.63292155790615,
+      "draw_ids_sha256": "2898532b65d835a2c698a78a0c6fb3d80b189c4a38ac4073146896aca4534b31",
+      "memory_size": 8192
+    },
+    "train_seconds": 1.63027373701334,
+    "network_work_seconds": 4.156582128256559
+  },
+  {
+    "seed": 3103,
+    "fit_trace": [
+      {
+        "epoch": 1,
+        "mean_preupdate_batch_ce": 0.9296273641427358,
+        "updates": 118
+      },
+      {
+        "epoch": 2,
+        "mean_preupdate_batch_ce": 0.32907175099054975,
+        "updates": 236
+      },
+      {
+        "epoch": 3,
+        "mean_preupdate_batch_ce": 0.25437128722667696,
+        "updates": 354
+      },
+      {
+        "epoch": 4,
+        "mean_preupdate_batch_ce": 0.2144928933461507,
+        "updates": 472
+      },
+      {
+        "epoch": 5,
+        "mean_preupdate_batch_ce": 0.18534531420866648,
+        "updates": 590
+      },
+      {
+        "epoch": 6,
+        "mean_preupdate_batch_ce": 0.16364271035989125,
+        "updates": 708
+      },
+      {
+        "epoch": 7,
+        "mean_preupdate_batch_ce": 0.1441801751613617,
+        "updates": 826
+      },
+      {
+        "epoch": 8,
+        "mean_preupdate_batch_ce": 0.13079928113619488,
+        "updates": 944
+      },
+      {
+        "epoch": 9,
+        "mean_preupdate_batch_ce": 0.11916815337340037,
+        "updates": 1062
+      },
+      {
+        "epoch": 10,
+        "mean_preupdate_batch_ce": 0.10819322452545166,
+        "updates": 1180
+      }
+    ],
+    "memory": {
+      "gap": 0.013201290486443307,
+      "bernstein_radius": 0.024095629081362705,
+      "theta": 1.5707963267948966,
+      "fallback": true,
+      "true_sine": 0.08655676459304353,
+      "confidence_event": true,
+      "residual_empirical": 2.430304486135829,
+      "residual_bound": 2.737577070173456,
+      "C_norm": 2.737577070173456,
+      "draw_ids_sha256": "e0aba4d50bedc6a5d9d1c454569a2924fb34fefbec7e05e228174f8f55d4e44d",
+      "memory_size": 8192
+    },
+    "train_seconds": 1.610679306089878,
+    "network_work_seconds": 4.138199657201767
+  }
+]

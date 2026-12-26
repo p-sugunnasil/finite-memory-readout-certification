@@ -1,0 +1,36 @@
+{
+  "mode": "full",
+  "status": "complete",
+  "scientific": true,
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "files": {
+    "candidate_grid.csv": "75340c363d0a35ae7bca769c89c008b5b60f876ddd976dafd9dd3c76eebc17b9",
+    "selected.csv": "c60aa3304b57134c27f5b21739cbe8b98aee07ef70580f3367acc0bdfec607d9",
+    "splits.npz": "0913a5f9c12611d39275d118132cd8d6a09708f8096b93f5dd35ddd7f6e29dd0",
+    "networks.json": "64360f4f1f9cba82b15094da9e66fd4fff946063a5f2c9bc1388c7ea2d40120c",
+    "planes_3101.npz": "26ae096bfe67c3b05816b6f72f21c16b5a2ed98378886f50e12dd92dd017da47",
+    "planes_3102.npz": "a0725f262fd5eb2804fe04b6000dc2ec37baddd0be8f79ba9dafac96915d9c2e",
+    "planes_3103.npz": "213a5580e702da0b295e481f48488305188b406b8c9e385597462bce0a4f63a0",
+    "weights_3101.npz": "74718c4b7ecd18ef4eedf867475081842ffde56f72a4935ff7c30c68f15bd305",
+    "weights_3102.npz": "649f618008d8a2ba9d376426f5941f195795bbf07b55b6c1be46e715a3e4bae7",
+    "weights_3103.npz": "a865f3988cc66b966b0d85a3c24bdccc897b75750bd4ef26948e1500ad3f6f98"
+  },
+  "seeds": [
+    3101,
+    3102,
+    3103
+  ],
+  "shifts": [
+    -45,
+    -25,
+    25,
+    45
+  ],
+  "budgets": [
+    0.05,
+    0.1
+  ],
+  "rows": 204,
+  "selected_rows": 168
+}

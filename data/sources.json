@@ -1,0 +1,17 @@
+[
+  {
+    "source": "https://archive.ics.uci.edu/static/public/224/gas+sensor+array+drift+dataset.zip",
+    "path": "Data/uci-gas-drift/Origin/uci-224/release.zip",
+    "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4"
+  },
+  {
+    "source": "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip",
+    "path": "Data/uci-beijing-air/Origin/uci-501/release.zip",
+    "sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4"
+  },
+  {
+    "source": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+    "path": "Data/mnist/Origin/keras-v1/mnist.npz",
+    "sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1"
+  }
+]

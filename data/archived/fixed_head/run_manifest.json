@@ -1,0 +1,11 @@
+{
+  "mode": "full",
+  "status": "complete",
+  "scientific": true,
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "files": {
+    "case_results.csv": "efb9f8ce8b57053bb21c70c5efdca2d80846309bf9ec93baa69ac58c39a70a37",
+    "cohorts.json": "ca60ba674dbf9c1789b74b4579296caa9b338525ab8c01e7238e756a6868aa43"
+  }
+}

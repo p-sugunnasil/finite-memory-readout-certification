@@ -1,0 +1,130 @@
+{
+  "uci-gas-drift": {
+    "rows": 161,
+    "label_counts": [
+      64,
+      43,
+      12,
+      30,
+      12,
+      0
+    ],
+    "features": 12,
+    "period_four_id_sha256": "d1e7862d6d2c8b24b597f13ff535f0ff2742bc4fc90c6ef4d5f6488f2ab7100b",
+    "scored_ids_sha256": "d1e7862d6d2c8b24b597f13ff535f0ff2742bc4fc90c6ef4d5f6488f2ab7100b",
+    "period_one_fit_rows": 445,
+    "period_two_memory_rows": 1244,
+    "history_fit_ids_sha256": "0e4b7def5bda9b8cf1d891d9f0d97adab39854dd8da80af4cf4f27ce692290fa",
+    "memory_ids_sha256": "0b26409aac05488b8fbf6a877a951f7e22184c72a3a6295b5c6b14e1b312a959",
+    "target_ids_sha256": "fc8c1564d455ba8760e3a6003814884eb446578893d8eedf60d4b69b1f852954",
+    "model_feature_space": "centered ridge logits in period-one standardized coordinates",
+    "head_sha256": "e104b7e818563c642c7f363dd11292c64aa0b5d7b77957ee94b331f0e7dad23d",
+    "kappa": 27.314033452384066,
+    "original_correct": 32,
+    "original_accuracy": 0.19875776397515527,
+    "thresholds": [
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "margin_cdf": [
+      0.09937888198757763,
+      0.2111801242236025,
+      0.34782608695652173,
+      0.4782608695652174,
+      0.7080745341614907,
+      0.8633540372670807,
+      0.968944099378882,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "margin_quantile_levels": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      1
+    ],
+    "margin_quantiles": [
+      9.771199983518719e-05,
+      0.010087831020271165,
+      0.03645358506618615,
+      0.1084357431217303,
+      0.28528908021262933,
+      0.6701402935674434,
+      1.3395904452397471
+    ]
+  },
+  "uci-beijing-air": {
+    "rows": 25351,
+    "label_counts": [
+      12650,
+      12701
+    ],
+    "features": 7,
+    "period_four_id_sha256": "4bba6f8c97460ccbe64aece540226891b7bc59a378a2cb349c8211c329129ec6",
+    "scored_ids_sha256": "4bba6f8c97460ccbe64aece540226891b7bc59a378a2cb349c8211c329129ec6",
+    "period_one_fit_rows": 26067,
+    "period_two_memory_rows": 25847,
+    "history_fit_ids_sha256": "5bf2cce95fe41dbdc543e37b6a734b490d1aca56c1dc6fceee41a549803cff64",
+    "memory_ids_sha256": "76b1cefb678de2aa3e77f04f4cc023f53830773dfc6aa0d986801e6a697a061f",
+    "target_ids_sha256": "c37a38a09b313e76d412a23a8ede16a17adaefc8508fa374845a4010295794cd",
+    "model_feature_space": "centered ridge logits in period-one standardized coordinates",
+    "head_sha256": "2256d5896cbffe79db393d77d5d7d1fb0aa603378acaf8df6d89ab93ecec09af",
+    "kappa": 7.993412260342723,
+    "original_correct": 16998,
+    "original_accuracy": 0.6705060944341447,
+    "thresholds": [
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "margin_cdf": [
+      0.01889471815707467,
+      0.04816378052147844,
+      0.09873377776024614,
+      0.1941540767622579,
+      0.4069267484517376,
+      0.6204094513036961,
+      0.9553863752909155,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "margin_quantile_levels": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      1
+    ],
+    "margin_quantiles": [
+      2.1559715714658534e-06,
+      0.050931469744044236,
+      0.13342414774737577,
+      0.3516294925236041,
+      0.6563757758860893,
+      0.8493613237740055,
+      1.5132516680555563
+    ]
+  }
+}
