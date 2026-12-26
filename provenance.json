@@ -1,5 +1,5 @@
 {
-  "release": "Finite-memory readout certification v1.1.0",
+  "release": "Finite-memory readout certification v1.2.0",
   "components": {
     "fetch_data.py": {
       "source_sha256": "e9dc767680ead7d7468a36bda0948a450e0dc365670431a6c1a8eed0c7e61b4c",
@@ -7,7 +7,7 @@
     },
     "README.md": {
       "source_sha256": "1e526a6a2203be7f346dec4cc1d102087e2e88fa1a7c3b9165a6c2dbcee1690d",
-      "release_sha256": "3f3cde4ee56855c4018d8965c86283163ac3a6fe116be4f1f7b6203bfbf35131"
+      "release_sha256": "8879fecb322f9f8ab49777a5593717a0d36b82817579023688c128043c03746d"
     },
     "reproduce.py": {
       "source_sha256": "9f8433163be449e320757962d8683b05c43b9685a3a6be706ed2312e20267ce2",
@@ -200,8 +200,65 @@
     "stress/run.py": {
       "source_sha256": "5934fb58186fd7e063eb72828c4e4aba81a1e590a4447c1ef2349401f21054ef",
       "release_sha256": "5934fb58186fd7e063eb72828c4e4aba81a1e590a4447c1ef2349401f21054ef"
+    },
+    "activity/check.py": {
+      "source_sha256": "9642fabaf065c3e8004d578c5f9da7a3b50991d123452fc40aa999ace58bed94",
+      "release_sha256": "9642fabaf065c3e8004d578c5f9da7a3b50991d123452fc40aa999ace58bed94"
+    },
+    "activity/design.md": {
+      "source_sha256": "f3c2a44a763c002a7f05758e9cf5b56e7d5a52cd5249b77c87e582e104e0e208",
+      "release_sha256": "f3c2a44a763c002a7f05758e9cf5b56e7d5a52cd5249b77c87e582e104e0e208"
+    },
+    "activity/run.py": {
+      "source_sha256": "7129f7ed9611d6907800f127085aad35c90968c65970de155d299a2f0a10ef7a",
+      "release_sha256": "7129f7ed9611d6907800f127085aad35c90968c65970de155d299a2f0a10ef7a"
+    },
+    "data/archived/activity/choices.csv": {
+      "source_sha256": "ebbcf2a92214d679dd11f1b61610160d074ce2853d2d76bdb4d0c40ec1892f39",
+      "release_sha256": "ebbcf2a92214d679dd11f1b61610160d074ce2853d2d76bdb4d0c40ec1892f39"
+    },
+    "data/archived/activity/grid.csv": {
+      "source_sha256": "a22f5ff203ba29dbb1f6498c34f76774f74ead7302e1eac4c5d3877e1853dcf0",
+      "release_sha256": "a22f5ff203ba29dbb1f6498c34f76774f74ead7302e1eac4c5d3877e1853dcf0"
+    },
+    "data/archived/activity/permutation.npy": {
+      "source_sha256": "a9fdfe648f4b43dd9a7a050c7adcabcffa797f01016b5520a3de435a9d07fd8a",
+      "release_sha256": "a9fdfe648f4b43dd9a7a050c7adcabcffa797f01016b5520a3de435a9d07fd8a"
+    },
+    "data/archived/activity/repetitions.csv": {
+      "source_sha256": "458260f9dcc896ab448501e595fde8813531914440bd3c805f2b441aaca2d41c",
+      "release_sha256": "458260f9dcc896ab448501e595fde8813531914440bd3c805f2b441aaca2d41c"
+    },
+    "data/archived/activity/results.csv": {
+      "source_sha256": "74e7b67c999e9774d090989d0101bb47914ca2ebbdae199cee8e1852c41db528",
+      "release_sha256": "74e7b67c999e9774d090989d0101bb47914ca2ebbdae199cee8e1852c41db528"
+    },
+    "data/archived/activity/roles.json": {
+      "source_sha256": "92495d8167d4bf301a29ca779be30704573b74a768bbcd875d39d39299f36d54",
+      "release_sha256": "92495d8167d4bf301a29ca779be30704573b74a768bbcd875d39d39299f36d54"
+    },
+    "data/archived/activity/selection_1024.csv": {
+      "source_sha256": "d8c449221ddd851e698b547b150a20e998c3aea516fb3e2475201c4d5f0d5ab3",
+      "release_sha256": "d8c449221ddd851e698b547b150a20e998c3aea516fb3e2475201c4d5f0d5ab3"
+    },
+    "data/archived/activity/selection_256.csv": {
+      "source_sha256": "8c921a87ccf4eb206f84147ec3f945b3a9998c710dc32a03bfb4b8d174c3cc30",
+      "release_sha256": "8c921a87ccf4eb206f84147ec3f945b3a9998c710dc32a03bfb4b8d174c3cc30"
+    },
+    "data/archived/activity/selection_512.csv": {
+      "source_sha256": "80a34ddd1b82fcde7bdbee4cd2da64af8d164b100cccf2e9f8fbdfe38177ca02",
+      "release_sha256": "80a34ddd1b82fcde7bdbee4cd2da64af8d164b100cccf2e9f8fbdfe38177ca02"
+    },
+    "data/archived/activity/state.npz": {
+      "source_sha256": "e7a28ed98310c1f992fdfb9a27b29813f94253b2f1bca841c47ac4230902ece1",
+      "release_sha256": "e7a28ed98310c1f992fdfb9a27b29813f94253b2f1bca841c47ac4230902ece1"
+    },
+    "data/archived/activity/target.csv": {
+      "source_sha256": "a7af76c526b2f08dd8b83e32c7b9717362e9ec3e2412a2249c8b637c176aba09",
+      "release_sha256": "a7af76c526b2f08dd8b83e32c7b9717362e9ec3e2412a2249c8b637c176aba09"
     }
   },
-  "legacy_note": "The original scientific files retain their v1.0.0 bytes. The stress directory and its archived results were added for the data-science analysis. Each new source is distributed as generated.",
-  "parent_commit": "27464e9447cb33617b5753e470abfa76cb6286b6"
+  "legacy_note": "The original geometry, sensor and digit files retain their previous release bytes. The smartphone study was added in v1.2.0. Study design was committed locally and was not externally registered.",
+  "parent_commit": "685ae49ceddacc07168825a12e4ce1488a74490e",
+  "study_design_commit": "91a6a8c8bf5f2ab8afc988ef153d08c34a59a79d"
 }

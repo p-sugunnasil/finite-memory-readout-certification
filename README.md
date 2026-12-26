@@ -1,10 +1,10 @@
 # Certifying Readout Drift and Decision Changes under Feature Rotation
 
-[Prompong Sugunnasil](https://orcid.org/0000-0002-5805-0866) · Chiang Mai University · [Version 1.1.0](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.1.0)
+[Prompong Sugunnasil](https://orcid.org/0000-0002-5805-0866) · Chiang Mai University · [Version 1.2.0](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.2.0)
 
-Which feature updates preserve a chosen linear readout, and which preserve a classifier's old decisions? Version 1.1.0 adds an exact finite-population margin cutoff and a 132-task reanalysis of class-frequency changes on rotated digits. It includes all original scientific files from [version 1.0.0](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.0.0) and a separate set of extension results. The earlier tag reproduces the original matrix-analysis study.
+What does a feature update preserve? Version 1.2.0 adds a new participant-separated smartphone activity experiment and comparisons across candidate family sizes and calibration sizes. [Version 1.1.0](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.1.0) reproduces the rotated-digit stress study. [Version 1.0.0](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.0.0) contains the original matrix-analysis experiments. Their scientific files are retained here.
 
-You can reconstruct the paper's tables and figures offline from the included results after installing the dependencies. The original UCI and MNIST datasets remain with their providers. The optional checks below use provider files verified against `data/sources.json`.
+You can reconstruct the paper's tables and figures offline from the included results after installing the dependencies. The original UCI and MNIST datasets remain with their providers. The original three provider files are verified against `data/sources.json`. The activity script pins the additional archive separately.
 
 ## Reproduce the original tables
 
@@ -24,6 +24,44 @@ The summary is written to `reproduced/summary.json`. For a second run, supply a 
 | Frozen period-four classifiers | `data/archived/fixed_head`, `source/fixed_head` | `table4_fixed_heads.csv`, integer retention/fallback totals |
 | Finite-population guarantee on a trained nonlinear representation | `data/archived/mnist`, `source/mnist` | `table3_mnist.csv`, `policies.csv` (the additional MNIST table), `conditions.csv` (all model–shift–budget selections), `audit.json` |
 | Raw old/new neural predictions | Archived weights, rotations and original-ID roster | `python verify_weights.py` after obtaining MNIST, as below |
+
+## Smartphone activity study and scaling comparison
+
+Read [the experiment design](activity/design.md) and [implementation](activity/run.py). The design was committed locally before model fitting in commit 91a6a8c8bf5f2ab8afc988ef153d08c34a59a79d. It is not an external registration. Only provider documentation, file structure and participant counts informed the initial split. This study uses a separate corpus from the sensor panels and digit benchmarks.
+
+After installing the requirements, check the archived comparisons offline.
+
+```console
+python activity/check.py
+```
+
+For a new fit, input validation and full replay, run the following from the repository root. The program obtains the original provider archive if the named ZIP is absent, verifies it and requires a new output directory. It performs selection and evaluation in sequence.
+
+```console
+python activity/run.py --archive reruns/har.zip --out reruns/phone
+python activity/check.py --compare reruns/phone
+```
+
+To audit the selection boundary separately, use `--phase select` and then `--phase evaluate` with the same paths in place of the combined run. For each m the script stores all choices before using any larger prefix. Larger samples contain some members of smaller samples' complements. The evaluation phase computes old-complement outcomes and target results from the recorded choices. The primary analysis was fixed at 512 calibration windows, 10,000 proposals and a 5% disagreement budget. Separate size and method comparisons do not provide joint coverage over all settings.
+
+The original CPU fit used Python 3.12.1 on x86-64, NumPy 1.26.4, SciPy 1.13.1, pandas 2.3.3 and threadpoolctl 3.6.0, using one numerical thread. BLAS and floating-point differences can change learned weights. The comparison command checks every regenerated CSV against the archived results, allowing small floating-point discrepancies. No GPU is required.
+
+### Files in `data/archived/activity/`
+
+| File | Interpretation |
+|---|---|
+| `roles.json`, `permutation.npy` | Disjoint participant roles and the old-window permutation. Calibration and complement are separate windows from the same old participants. |
+| `state.npz` | Training means and scales, encoder, centered head and biases, rank-four basis and eight planes. |
+| `grid.csv` | Identity and 10,000 proposals in dictionary order, with pooled adaptation loss, angles in radians, two thresholds and calibration counts at each sample size. |
+| `selection_*.csv`, `choices.csv` | Decisions at each m and all 108 choices locked before target scoring. A cutoff of −1 allows identity only. |
+| `results.csv`, `target.csv` | Table 5 and supplementary Tables SM2–SM4. `accuracy` is baseline percent. Add `gain_pp` for updated accuracy. A positive `ce_drop` means less target cross entropy. Person −1 denotes pooled evaluation. |
+| `repetitions.csv` | 200 additional randomized splits of one frame using the single-order rule. `crossing` refers to the critical prefix and `violation` to actual disagreement. |
+
+With 512 calibration windows the single-order and ordered procedures both admitted 3,745 of 10,000 proposals. Bonferroni admitted 1,633. The larger set did not improve target accuracy. The unrestricted choice stayed under 5% old disagreement. The IID binomial and Hoeffding entries are population-risk sensitivity calculations only. Overlapping windows from the same users do not supply independent observations of future users.
+
+### Activity data attribution
+
+Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L., and Parra, X. (2013). [Human Activity Recognition Using Smartphones](https://doi.org/10.24432/C54S4K). UCI Machine Learning Repository. [Provider record and terms](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones). The repository supplies trained weights and study outputs. The original windows remain with the provider. The provider ZIP and expected SHA-256 digest are specified in `activity/run.py`.
 
 ## Verify the class-frequency stress test
 
@@ -49,11 +87,11 @@ The analysis used Python 3.12.1 on an x86-64 CPU, NumPy 1.26.4, SciPy 1.13.1, pa
 
 | Article location | Evidence |
 |---|---|
-| Section 4 and Table 1 | Original geometry data and `table1_geometry.csv` |
-| Section 5, Tables 2 and 5 | Original sensitivity experiment, `table3_mnist.csv`, `policies.csv` and the additional matched comparisons |
+| Section 4 and Table 2 | Original geometry data and `table1_geometry.csv` |
+| Section 5, Tables 3 and SM1 | Original sensitivity experiment, `table3_mnist.csv`, `policies.csv` and the additional matched comparisons |
 | Section 5 variance sensitivity | `data/archived/stress/diagnostics.csv`, evaluated after selection |
-| Section 6, Table 3 and Figure 2 | `data/archived/stress/` with `grid.csv`, `choices.csv`, `outcomes.csv`, `summary.csv`, `sketches.csv` and `cutoffs.json` |
-| Appendix B and Table 4 | `table4_fixed_heads.csv` |
+| Section 6, Table 4 and Figure 2 | `data/archived/stress/` with `grid.csv`, `choices.csv`, `outcomes.csv`, `summary.csv`, `sketches.csv` and `cutoffs.json` |
+| Appendix B and Table 6 | `table4_fixed_heads.csv` |
 
 In the stress files, `digit=-1` denotes equal weights. Values 0 through 9 identify the digit given 80% weight. The other nine classes split 20% equally. A zero budget field marks a policy without a disagreement constraint. `sharp` uses the angular coefficient test, `margin` the single-order cutoff, `joint` both constraints and `replay` calibration features. `scalar960` applies the old numerical cutoff for comparison only. Each gain is relative to identity on the same images, with accuracy measured in percentage points. The count `flips` has denominator 8,000. One role appears repeatedly across tasks, so task counts are descriptive.
 
@@ -116,4 +154,4 @@ The study protocols in `source/fixed_head/` and `source/mnist/` document the des
 
 Please cite the software and any datasets you use. Machine-readable citation metadata are in [CITATION.cff](CITATION.cff).
 
-Sugunnasil, P. (2026). *Certifying Readout Drift and Decision Changes under Feature Rotation* (version 1.1.0). Research software and generated data. [GitHub](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.1.0).
+Sugunnasil, P. (2026). *Certifying Readout Drift and Decision Changes under Feature Rotation* (version 1.2.0). Research software and generated data. [GitHub](https://github.com/p-sugunnasil/finite-memory-readout-certification/tree/v1.2.0).
